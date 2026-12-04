@@ -92,3 +92,4 @@ figcaption{font-size:var(--fs);color:var(--muted);margin-top:10px}
 @media(max-width:1180px){.gtabs{top:0;gap:6px}.gtabs button{padding:5px 13px}}
 /* fit each comparison image inside the visible window on desktop (added 2026-11-18; remove this block to undo) */
 @media(min-width:1181px){.cmp{width:min(100%,1600px,calc((100vh - var(--hh) - 160px) * (var(--ar,2/1))));margin-left:auto;margin-right:auto}.gallery figure .modes{justify-content:center}.gallery figcaption{text-align:center}}
+@media(min-width:1181px){.right .req{font-size:11px;line-height:1.45;margin-top:18px;padding-top:14px}.right .req span{margin-top:6px!important}.right .legal{font-size:11px;padding-top:14px;gap:4px 12px}}
