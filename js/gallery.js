@@ -10,8 +10,10 @@
     { key: 'exterior', cat: 'ex', label: 'Exterior scenes' },
     { key: 'interior', cat: 'in', label: 'Interior scenes' },
     { key: 'objects', cat: 'ob', label: 'Objects' },
-    { key: 'sketches', cat: 'sk', label: 'Sketches' }
+    { key: 'sketches', cat: 'sk', label: 'Sketches' },
+    { key: 'video', cat: null, label: 'Video', video: true }
   ];
+  var VIDEO = 'img/video/theta_trailer.mp4', POSTER = 'img/video/theta_trailer_poster.jpg';
   var host = document.getElementById('gallery');
   var bar = document.getElementById('gallery-tabs');
   if (!host) return;
@@ -117,7 +119,17 @@
     // only the active tab's sliders exist on the page
     host.textContent = '';
     var frag = document.createDocumentFragment();
-    lists[t.key].forEach(function (it) { frag.appendChild(makeFigure(it)); });
+    if (t.video) {
+      // the video file is only requested when the visitor presses play (preload=none)
+      var vf = document.createElement('figure');
+      vf.className = 'vid';
+      vf.innerHTML = '<video controls preload="none" playsinline poster="' + POSTER + '" aria-label="THETA Render in one minute">' +
+        '<source src="' + VIDEO + '" type="video/mp4">Your browser cannot play this video.</video>' +
+        '<figcaption>THETA Render in one minute</figcaption>';
+      frag.appendChild(vf);
+    } else {
+      lists[t.key].forEach(function (it) { frag.appendChild(makeFigure(it)); });
+    }
     host.appendChild(frag);
     if (fromUser) {
       try { history.replaceState(null, '', i === 0 ? location.pathname + location.search : '#' + t.key); } catch (_) {}
@@ -179,6 +191,7 @@
     ((data && data.highlights) || []).forEach(function (id) { if (byId[id] && hl.indexOf(byId[id]) < 0) hl.push(byId[id]); });
     if (!hl.length) TABS.forEach(function (t) { if (t.cat && lists[t.key].length) hl.push(lists[t.key][0]); });
     lists.highlights = hl;
+    lists.video = [{ video: true }];
 
     shown = TABS.filter(function (t) { return lists[t.key].length; });
     if (!shown.length) { message('The examples will be added here soon.'); return; }

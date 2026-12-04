@@ -30,6 +30,8 @@ header p{margin:2px 0 0;color:var(--muted);font-size:14px}
 .gallery h2{font-size:var(--fs);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 16px}
 .gallery .cap{margin:-6px 0 16px;color:var(--muted);font-size:var(--fs);line-height:1.4}
 figure{margin:0 0 30px}
+figure.vid video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px}
+figure.vid figcaption{margin-top:10px;text-align:center;color:var(--muted);font-size:var(--fs)}
 figcaption{font-size:var(--fs);color:var(--muted);margin-top:10px}
 .cmp{position:relative;background:#10151c;border-radius:10px;overflow:hidden;border:1px solid var(--line);aspect-ratio:var(--ar,2/1);touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none;outline-offset:3px;--p:50%}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
